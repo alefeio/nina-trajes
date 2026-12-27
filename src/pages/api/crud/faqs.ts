@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client';
+import { updateLegacyFaq } from '../../../utils/nina-positioning';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 const prisma = new PrismaClient();
@@ -18,7 +19,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         },
       });
       const faqs = await prisma.fAQ.findMany({ orderBy: { pergunta: 'asc' } });
-      return res.status(200).json(faqs);
+      return res.status(200).json(faqs.map(updateLegacyFaq));
     } catch (error) {
       return res.status(500).json({ message: 'Erro ao criar a FAQ.' });
     }
@@ -37,7 +38,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         },
       });
       const faqs = await prisma.fAQ.findMany({ orderBy: { pergunta: 'asc' } });
-      return res.status(200).json(faqs);
+      return res.status(200).json(faqs.map(updateLegacyFaq));
     } catch (error) {
       return res.status(500).json({ message: 'Erro ao atualizar a FAQ.' });
     }
@@ -52,7 +53,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         where: { id },
       });
       const faqs = await prisma.fAQ.findMany({ orderBy: { pergunta: 'asc' } });
-      return res.status(200).json(faqs);
+      return res.status(200).json(faqs.map(updateLegacyFaq));
     } catch (error) {
       return res.status(500).json({ message: 'Erro ao excluir a FAQ.' });
     }

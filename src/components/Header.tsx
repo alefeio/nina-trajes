@@ -47,20 +47,20 @@ export default function AboutSection() {
                 {/* Título Principal */}
                 <div className="mb-12 text-center">
                     <h2 className="font-serif text-4xl md:text-5xl font-bold mb-6 leading-tight text-pink-900  ">
-                        Na Nina Trajes, a elegância vai até você. 👗✨
+                        Na Nina Trajes, a elegância veste seus melhores momentos.
                     </h2>
                     <p className="text-neutral-700 max-w-7xl mx-auto text-lg px-4">
-                        Somos uma loja de aluguéis de vestidos com atendimento delivery, criada para transformar a experiência de escolher o look perfeito. Você seleciona seus modelos preferidos, e nós levamos até sua casa vestidos para você experimentar com tranquilidade e escolher o que mais combina com você.
+                        Somos uma loja de aluguel de vestidos de festa em Belém. Explore nossos modelos e entre em contato para agendar sua prova.
                     </p>
                     <p className="text-neutral-700 max-w-7xl mx-auto text-lg px-4">
-                        Atendemos as cidades de Belém e Barcarena também, oferecendo uma variedade de opções para festas, casamentos, formaturas e eventos especiais.*
+                        Oferecemos uma variedade de opções para festas, casamentos, formaturas e eventos especiais.
                     </p>
                     <p className="text-neutral-700 max-w-7xl mx-auto text-lg px-4">
-                        Sinta-se linda, confiante e pronta para brilhar — sem precisar sair de casa.
+                        Sinta-se linda, confiante e pronta para brilhar.
                     </p>
                     <p className="text-neutral-700 max-w-7xl mx-auto text-lg px-4">
                         <small>
-                            (*Serviço de experimentação disponível só em Belém).
+                            Atendimento em Belém, mediante agendamento.
                         </small>
                     </p>
                 </div>

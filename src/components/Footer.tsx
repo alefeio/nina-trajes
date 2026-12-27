@@ -55,7 +55,7 @@ const Footer = ({ menuData }: MenuProps) => {
                                 />
                             </Link>
                             <p className="text-sm text-black/70">
-                                Brilhe na festa sem sair de casa. Aluguel de Vestidos Delivery.
+                                Aluguel de vestidos de festa em Belém, para ocasiões especiais.
                             </p>
                         </div>
 

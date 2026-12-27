@@ -1,6 +1,7 @@
 // pages/api/crud/destinos.ts
 import { PrismaClient } from '@prisma/client';
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { updateLegacyCollections } from '../../../utils/nina-positioning';
 import { Destino } from 'types'; // Certifique-se de que a tipagem está correta
 
 const prisma = new PrismaClient();
@@ -29,7 +30,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
           include: { pacotes: { include: { fotos: true } } }, 
           orderBy: { order: 'asc' }, // Ordena por `order` para o frontend
         });
-        return res.status(200).json({ success: true, destinos });
+        return res.status(200).json({ success: true, destinos: updateLegacyCollections(destinos) });
       }
 
       case 'POST': {

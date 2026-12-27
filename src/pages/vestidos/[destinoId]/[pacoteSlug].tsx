@@ -1,6 +1,7 @@
 import { GetStaticProps, GetStaticPaths } from 'next';
 import { NinaNav, NinaFooter } from '../../../components/NinaStorefront';
 import { NinaDressDetail } from '../../../components/NinaGallery';
+import { updateLegacyDress } from '../../../utils/nina-positioning';
 import { FiChevronLeft } from 'react-icons/fi';
 import Head from 'next/head';
 
@@ -42,7 +43,7 @@ export default function PacotePage({ pacote, menu, collectionSlug }: PacotePageP
         ? pacote.subtitle
         : `Alugue o vestido ${pacote.title} com a ${companyName}. Perfeito para sua festa ou formatura.`;
 
-    const keywords = `${pacote.title}, vestido de festa, aluguel de vestido, ${pacote.subtitle || ''}, ${companyName}, vestidos Belém, vestidos Barcarena, ${pacote.slug}`
+    const keywords = `${pacote.title}, vestido de festa, aluguel de vestido, ${pacote.subtitle || ''}, ${companyName}, vestidos Belém, ${pacote.slug}`
         .split(',')
         .map(keyword => keyword.trim())
         .filter(keyword => keyword.length > 0)
@@ -157,7 +158,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
     } : null;
 
     return {
-        props: { pacote: serializedPacote, menu: serializedMenu, collectionSlug: pacote.destino.slug },
+        props: { pacote: updateLegacyDress(serializedPacote), menu: serializedMenu, collectionSlug: pacote.destino.slug },
         revalidate: 60
     };
 };
