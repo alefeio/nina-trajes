@@ -169,8 +169,7 @@ export default function Home({ banners, menu, testimonials, faqs, destinos, gall
                 <meta name="twitter:image:alt" content={defaultOgImageAlt} />
                 
                 {/* 6. SCHEMA.ORG JSON-LD (Alterado de TravelAgency para LocalBusiness) */}
-                <script type="application/ld+json">
-                    {`
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: `
                     {
                       "@context": "https://schema.org",
                       "@type": "LocalBusiness",
@@ -203,8 +202,7 @@ export default function Home({ banners, menu, testimonials, faqs, destinos, gall
                         "https://www.instagram.com/ninatrajes"
                       ]
                     }
-                    `}
-                </script>
+                    ` }} />
             </Head>
 
             <div className="nina-site">
