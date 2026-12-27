@@ -1,70 +1,19 @@
 import Link from 'next/link';
-import { GetServerSideProps, GetServerSidePropsContext } from 'next';
-import InternalLayout from 'components/layouts/InternalLayout'; // Certifique-se de que este caminho está correto
-import Head from 'next/head'; // Importe Head aqui para uso direto, se o InternalLayout não passar tudo
+import Head from 'next/head';
+import { NinaNav, NinaFooter } from '../components/NinaStorefront';
 
-// Interfaces para os tipos de dados da API
-interface MenuDataItem {
-  menu: {
-    links: { text: string; url: string; target?: string }[];
-  };
-  contato: {
-    whatsapp: string;
-    email: string;
-  };
-}
-
-interface PoliticaDeCookiesProps {
-  menuData: MenuDataItem;
-}
-
-// A função getServerSideProps busca os dados da API no servidor
-export const getServerSideProps: GetServerSideProps<PoliticaDeCookiesProps> = async (
-  context: GetServerSidePropsContext
-) => {
-  const API_URL = process.env.NEXT_PUBLIC_VERCEL_URL
-    ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}/api/crud/menu`
-    : 'http://localhost:3000/api/crud/menu';
-
-  try {
-    const res = await fetch(API_URL);
-    if (!res.ok) {
-      throw new Error(`Failed to fetch menu data: Status ${res.status}`);
-    }
-    const data = await res.json();
-    const menuData: MenuDataItem = data;
-
-    return {
-      props: {
-        menuData,
-      },
-    };
-  } catch (error) {
-    console.error('Error fetching menu data:', error);
-    return {
-      props: {
-        menuData: {
-          menu: { links: [] },
-          contato: { whatsapp: '', email: '' },
-        },
-      },
-    };
-  }
-};
-
-// O componente agora recebe os dados do menu como uma prop
-const PoliticaDeCookies = ({ menuData }: PoliticaDeCookiesProps) => {
+const PoliticaDeCookies = () => {
   // Dados específicos para SEO desta página
   const pageTitle = "Política de Cookies | Nina Trajes";
   const pageDescription = "Conheça a política de cookies da Nina Trajes. Entenda como utilizamos cookies para melhorar sua experiência de navegação e proteger seus dados.";
   const pageKeywords = "política de cookies, cookies, privacidade, Nina Trajes, dados, navegação, site, LGPD";
-  const pageUrl = "https://seusite.com/politica-de-cookies"; // **MUITO IMPORTANTE: Substitua pela URL REAL desta página**
-  const ogImage = "https://seusite.com/images/og-image-politica-cookies.jpg"; // **Crie uma imagem específica ou use uma padrão**
+  const pageUrl = "https://ninatrajes.com.br/politica-de-cookies"; // **MUITO IMPORTANTE: Substitua pela URL REAL desta página**
+  const ogImage = "https://res.cloudinary.com/dibplswe5/image/upload/v1760727246/dresses/c06n8g5tnxuqswqtm82a.png"; // **Crie uma imagem específica ou use uma padrão**
   const ogImageAlt = "Ilustração da Política de Cookies da Nina Trajes";
 
 
   return (
-    <InternalLayout title={pageTitle} menuData={menuData}>
+    <div className="nina-site"><NinaNav menu={null}/>
       <Head>
         {/* Título da Página */}
         <title>{pageTitle}</title>
@@ -89,8 +38,8 @@ const PoliticaDeCookies = ({ menuData }: PoliticaDeCookiesProps) => {
         <meta property="og:url" content={pageUrl} />
         <meta property="og:type" content="article" /> {/* Use "article" para páginas de conteúdo */}
         <meta property="og:image" content={ogImage} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
+        <meta property="og:image:width" content="200" />
+        <meta property="og:image:height" content="200" />
         <meta property="og:image:alt" content={ogImageAlt} />
         
         {/* Twitter Card Tags */}
@@ -105,7 +54,7 @@ const PoliticaDeCookies = ({ menuData }: PoliticaDeCookiesProps) => {
           {`
             {
               "@context": "https://schema.org",
-              "@type": "WebPage", // Ou "Article" se o conteúdo for mais extenso
+              "@type": "WebPage",
               "name": "${pageTitle}",
               "description": "${pageDescription}",
               "url": "${pageUrl}",
@@ -114,7 +63,7 @@ const PoliticaDeCookies = ({ menuData }: PoliticaDeCookiesProps) => {
                 "name": "Nina Trajes",
                 "logo": {
                   "@type": "ImageObject",
-                  "url": "https://seusite.com/images/logo-dhages.png" // Substitua pela URL do seu logo
+                  "url": "https://res.cloudinary.com/dibplswe5/image/upload/v1760727246/dresses/c06n8g5tnxuqswqtm82a.png"
                 }
               }
             }
@@ -122,7 +71,7 @@ const PoliticaDeCookies = ({ menuData }: PoliticaDeCookiesProps) => {
         </script>
       </Head>
 
-      <div className="container mx-auto px-4 py-8 max-w-3xl">
+      <main id="conteudo" className="nina-policy">
         <h1 className="text-3xl sm:text-4xl font-bold mb-6 text-center text-pink-800">
           Política de Cookies
         </h1>
@@ -190,8 +139,9 @@ const PoliticaDeCookies = ({ menuData }: PoliticaDeCookiesProps) => {
           </p>
         </section>
         
-      </div>
-    </InternalLayout>
+      </main>
+      <NinaFooter/>
+    </div>
   );
 };
 

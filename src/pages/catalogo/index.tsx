@@ -1,124 +1,23 @@
-// src/pages/catalogo/index.tsx
-
 import { PrismaClient } from '@prisma/client';
 import { GetServerSideProps } from 'next';
 import Head from 'next/head';
-import Script from 'next/script';
-import WhatsAppButton from '../../components/WhatsAppButton';
-import { Analytics } from "@vercel/analytics/next";
-import { Destino, Pacote, PacoteDate, PacoteMidia } from '../../types'; // Importe PacoteMidia
-import Catalog from '../../components/Catalog';
+import { Analytics } from '@vercel/analytics/next';
+import type { Destino, MenuItem } from '../../types';
+import NinaGallery from '../../components/NinaGallery';
+import { NinaNav, NinaFooter } from '../../components/NinaStorefront';
 
-const prisma = new PrismaClient();
-
-interface CatalogPageProps {
-    destinos: Destino[];
-}
-
-// Função para gerar slug
-function slugify(text: string): string {
-    return text
-        .toString()
-        .toLowerCase()
-        .trim()
-        .replace(/\s+/g, '-')
-        .replace(/[^\w-]+/g, '')
-        .replace(/--+/g, '-')
-        .replace(/^-+/, '')
-        .replace(/-+$/, '');
-}
-
-export const getServerSideProps: GetServerSideProps<CatalogPageProps> = async () => {
-    try {
-        const destinosRaw = await prisma.destino.findMany({
-            orderBy: { title: 'asc' },
-            include: {
-                pacotes: {
-                    orderBy: [
-                        { like: 'desc' },
-                        { view: 'desc' },
-                    ],
-                    include: {
-                        fotos: true,
-                        dates: true,
-                    },
-                },
-            },
-        });
-
-        const destinos: Destino[] = destinosRaw.map(destino => ({
-            ...destino,
-            slug: slugify(`${destino.title}-${destino.id}`),
-            pacotes: destino.pacotes.map(pacote => ({
-                ...pacote,
-                slug: slugify(`${pacote.title}-${pacote.subtitle || ''}-${pacote.id}`),
-                // AQUI ESTÁ A MUDANÇA: 'type: "image"' em vez de 'type: "foto"'
-                fotos: (pacote.fotos || []).map(foto => ({
-                    ...foto,
-                    type: 'image', // <--- Mudei 'foto' para 'image'
-                })) as PacoteMidia[],
-                dates: pacote.dates.map(d => ({
-                    ...d,
-                    status:
-                        d.status === "disponivel" || d.status === "esgotado" || d.status === "cancelado"
-                            ? d.status
-                            : "disponivel",
-                })) as PacoteDate[],
-            })),
-        }));
-
-        return {
-            props: {
-                destinos: JSON.parse(JSON.stringify(destinos)),
-            },
-        };
-    } catch (error) {
-        console.error('Erro ao buscar destinos do banco de dados:', error);
-        return {
-            props: {
-                destinos: [],
-            },
-        };
-    } finally {
-        await prisma.$disconnect();
-    }
+const prisma=new PrismaClient();
+interface CatalogProps { destinos: Destino[]; menu: MenuItem | null; }
+export const getServerSideProps: GetServerSideProps<CatalogProps> = async () => {
+  try {
+    const [destinos,menu] = await Promise.all([
+      prisma.destino.findMany({where:{deletedAt:null},orderBy:{order:'asc'},include:{pacotes:{where:{deletedAt:null},orderBy:[{like:'desc'},{view:'desc'}],include:{fotos:true,dates:true}}}}),
+      prisma.menu.findFirst(),
+    ]);
+    return {props:JSON.parse(JSON.stringify({destinos,menu}))};
+  } catch(e) {console.error('Falha ao carregar catálogo',e);return{props:{destinos:[],menu:null}};}
+  finally {await prisma.$disconnect();}
 };
-
-export default function Catalogo({ destinos }: CatalogPageProps) {
-    const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Dhages Turismo",
-        "image": "https://www.ninatrajes.com.br/images/logo.png",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Exemplo, 123",
-            "addressLocality": "Belém",
-            "addressRegion": "PA",
-            "postalCode": "66000-000",
-            "addressCountry": "BR"
-        }
-    };
-
-    return (
-        <>
-            <Head>
-                <title>Dhages Turismo | Pacotes e Destinos Incríveis</title>
-                <meta name="description" content="Descubra nossos pacotes de viagem exclusivos. Reserve já seu destino com a Dhages Turismo." />
-                <meta name="keywords" content="pacotes de viagem Belém, turismo Belém, Dhages Turismo, viagens personalizadas" />
-                <Script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-                />
-            </Head>
-
-            <div className="min-h-screen">
-                <Analytics />
-                <main className="max-w-full mx-auto">
-                    <Catalog destinos={destinos} />
-                </main>
-                <WhatsAppButton />
-            </div>
-        </>
-    );
+export default function Catalogo({destinos,menu}:CatalogProps){
+ return <><Head><title>Catálogo de vestidos | Nina Trajes — Belém e Barcarena</title><meta name="description" content="Explore vestidos de festa, salve favoritos, veja os detalhes e agende sua prova em casa em Belém."/><link rel="canonical" href="https://ninatrajes.com.br/catalogo"/><meta property="og:title" content="Coleção Nina Trajes"/><meta property="og:description" content="Escolha o vestido perfeito para sua ocasião especial."/><meta property="og:image" content="https://ninatrajes.com.br/images/banner/noiva-editorial.webp"/></Head><div className="nina-site"><NinaNav menu={menu}/><main id="conteudo" className="nina-inner-page"><NinaGallery destinos={destinos}/></main><NinaFooter/><Analytics/></div></>;
 }
