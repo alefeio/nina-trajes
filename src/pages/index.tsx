@@ -2,24 +2,25 @@ import { PrismaClient } from '@prisma/client';
 import { GetServerSideProps } from 'next';
 import Head from 'next/head';
 // REMOVIDO: import Script from 'next/script';
-import HeroSlider from '../components/HeroSlider';
-import WhatsAppButton from '../components/WhatsAppButton';
-import PacotesGallery from '../components/PacotesGallery';
+import { NinaNav, NinaHero, NinaExperience, NinaFaq, NinaFooter } from '../components/NinaStorefront';
+import NinaGallery from '../components/NinaGallery';
+
+
 import GalleryPhotos from '../components/GalleryPhotos'; // Importação do componente de galeria
-import Testimonials from '../components/Testimonials';
-import FAQ from '../components/FAQ';
-import LocationMap from '../components/LocationMap';
-import Header from 'components/Header';
-import { Menu as MenuComponent } from 'components/Menu';
-import Hero from 'components/Hero';
+
+
+
+
+
+
 // REMOVIDO: import { Analytics } from "@vercel/analytics/next";
 import { HomePageProps, Destino } from '../types/index';
 // Importe a interface de galeria do arquivo correto
 import { Gallery } from '../types/gallery';
-import PromotionsForm from 'components/PromotionsForm';
-import { useState, useEffect } from 'react';
-import { AiOutlineClose } from 'react-icons/ai';
-import Footer from 'components/Footer';
+
+
+
+
 
 // Estendendo a interface HomePageProps para incluir as galerias
 interface HomePagePropsExtended extends HomePageProps {
@@ -46,18 +47,19 @@ export const getServerSideProps: GetServerSideProps<HomePagePropsExtended> = asy
             prisma.testimonial.findMany({ orderBy: { createdAt: 'desc' } }),
             prisma.fAQ.findMany({ orderBy: { pergunta: 'asc' } }),
             prisma.destino.findMany({
+                where: { deletedAt: null },
                 orderBy: { order: 'asc' },
-                include: { pacotes: { include: { fotos: true, dates: true } } },
+                include: { pacotes: { where: { deletedAt: null }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }], include: { fotos: true, dates: true } } },
             }),
             prisma.gallery.findMany({ include: { photos: true } }),
         ]);
 
         const destinosComSlugs: Destino[] = destinos.map((destino: any) => ({
             ...destino,
-            slug: slugify(`${destino.title}-${destino.id}`),
+            slug: destino.slug || slugify(`${destino.title}-${destino.id}`),
             pacotes: destino.pacotes.map((pacote: any) => ({
                 ...pacote,
-                slug: slugify(`${pacote.title}-${pacote.id}`),
+                slug: pacote.slug || slugify(`${pacote.title}-${pacote.id}`),
             })),
         }));
 
@@ -96,36 +98,14 @@ export const getServerSideProps: GetServerSideProps<HomePagePropsExtended> = asy
 };
 
 export default function Home({ banners, menu, testimonials, faqs, destinos, galleries }: HomePagePropsExtended) {
-    const [showExitModal, setShowExitModal] = useState(false);
-
-    console.log('Banners:', banners);
-
-    useEffect(() => {
-        const modalShownInSession = sessionStorage.getItem('exitModalShown');
-
-        const handleMouseLeave = (e: MouseEvent) => {
-            if (!modalShownInSession) {
-                setShowExitModal(true);
-                sessionStorage.setItem('exitModalShown', 'true');
-            }
-        };
-
-        if (typeof window !== 'undefined') {
-            document.documentElement.addEventListener('mouseleave', handleMouseLeave);
-        }
-
-        return () => {
-            if (typeof window !== 'undefined') {
-                document.documentElement.removeEventListener('mouseleave', handleMouseLeave);
-            }
-        };
-    }, []);
-
-    // **ATUALIZADO:** Referência de imagem genérica para OG/Twitter.
-    const defaultOgImage = banners.length > 0 && banners[0].banners[0].url
-        ? banners[0].banners[0].url
-        : 'https://res.cloudinary.com/dibplswe5/image/upload/v1761082142/dresses/tlljoqsjare2zxii5otp.jpg'; // Sugestão de alteração
-
+    // The approved editorial portrait replaces the current legacy banner without
+    // overwriting CMS data. A future primary image saved in the existing admin
+    // will still take precedence.
+    const currentBanner = banners[0]?.banners[0]?.url;
+    const previousBanner = 'https://res.cloudinary.com/dibplswe5/image/upload/v1761082136/dresses/m2q26qkm7ntovelbml5d.jpg';
+    const heroImage = currentBanner && currentBanner !== previousBanner && /^https:\/\/res\.cloudinary\.com\//.test(currentBanner)
+        ? currentBanner : '/images/banner/noiva-editorial.webp';
+    const defaultOgImage = heroImage.startsWith('/') ? 'https://ninatrajes.com.br' + heroImage : heroImage;
     // **ATUALIZADO:** Descrição alternativa para a imagem.
     const defaultOgImageAlt = "Nina Trajes - Aluguel de Vestidos de Festa em Belém e Barcarena";
 
@@ -174,8 +154,7 @@ export default function Home({ banners, menu, testimonials, faqs, destinos, gall
                 <meta property="og:url" content="https://ninatrajes.com.br/" />
                 <meta property="og:type" content="website" />
                 <meta property="og:image" content={defaultOgImage} />
-                <meta property="og:image:width" content="1200" />
-                <meta property="og:image:height" content="630" />
+                {heroImage.startsWith("/") && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="1600" /></>}
                 <meta property="og:image:alt" content={defaultOgImageAlt} />
                 
                 {/* 5. TWITTER CARD OTIMIZADO */}
@@ -228,27 +207,17 @@ export default function Home({ banners, menu, testimonials, faqs, destinos, gall
                 </script>
             </Head>
 
-            <div className="min-h-screen">
-                {/* REMOVIDO: <Analytics /> */}
-                <MenuComponent menuData={menu} />
-                <HeroSlider banners={banners} />
-                <main className="max-w-full mx-auto">
-                    {/* <Hero /> */}
-                    <PacotesGallery destinos={destinos} />
-                    {/* Renderiza um componente GalleryPhotos para cada galeria */}
-                    {galleries?.map((gallery) => (
-                        <GalleryPhotos key={gallery.id} gallery={gallery} />
-                    ))}
-                    <Header />
-                    {/* <PromotionsForm /> */}
-                    {/* <Testimonials testimonials={testimonials} /> */}
-                    <FAQ faqs={faqs} />
-                    <Footer menuData={menu} />
+            <div className="nina-site">
+                <NinaNav menu={menu} />
+                <main id="conteudo">
+                    <NinaHero imageUrl={heroImage} />
+                    <NinaGallery destinos={destinos} />
+                    <NinaExperience />
+                    {galleries?.map(gallery => <GalleryPhotos key={gallery.id} gallery={gallery} />)}
+                    <NinaFaq faqs={faqs} />
                 </main>
-                <WhatsAppButton />
+                <NinaFooter />
             </div>
-
-            {/* {showExitModal && ( ... )} */}
         </>
     );
 }
