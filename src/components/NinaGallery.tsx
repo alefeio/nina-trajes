@@ -113,7 +113,7 @@ export function NinaDressDetail({ dress, url, onClose, saved, onSave }: { dress:
     <div className="nina-detail-copy">
       <span className="nina-eyebrow">COLEÇÃO NINA TRAJES</span><h2 id="nina-detail-title">{dress.title}</h2>
       {dress.subtitle && <p className="nina-detail-subtitle">{dress.subtitle}</p>}
-      <div className="nina-detail-book"><p>Consulte tamanho, valor e disponibilidade para a data do seu evento.</p><a className="nina-primary" href={contact('Olá! Gostaria de consultar o vestido '+dress.title+' para meu evento. '+url)} target="_blank" rel="noreferrer" onClick={()=>stats('pacote-whatsapp',dress.id)}><FaWhatsapp/> Consultar disponibilidade <FiArrowUpRight/></a><small>Prova em casa em Belém, mediante agendamento.</small></div>
+      <div className="nina-detail-book"><p>Consulte tamanho, valor e disponibilidade para a data do seu evento.</p><a className="nina-primary" href={contact('Olá! Gostaria de consultar o vestido '+dress.title+' para meu evento. '+url)} target="_blank" rel="noreferrer" onClick={()=>stats('pacote-whatsapp',dress.id)}><FaWhatsapp/> Consultar disponibilidade <FiArrowUpRight/></a><small>Atendimento em Belém, mediante agendamento.</small></div>
       <div className="nina-detail-actions">
         <button className="nina-secondary" onClick={saveStandalone} aria-pressed={effectiveSaved}><FiHeart fill={effectiveSaved?'currentColor':'none'}/>{effectiveSaved?'Salvo':'Salvar'}</button>
         <button className="nina-secondary" onClick={share}>{copied?<FiCheck/>:<FiShare2/>}{copied?'Link copiado':'Compartilhar'}</button>

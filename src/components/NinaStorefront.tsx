@@ -52,9 +52,9 @@ export function NinaNav({ menu }: { menu: MenuItem | null }) {
 export function NinaHero({ imageUrl = "/images/banner/noiva-editorial.webp" }: { imageUrl?: string }) {
   return <section className="nina-hero" id="inicio" aria-labelledby="hero-title">
     <div className="nina-hero-copy">
-      <span className="nina-eyebrow"><span className="nina-dot" /> ALUGUEL DE VESTIDOS · BELÉM E BARCARENA</span>
+      <span className="nina-eyebrow"><span className="nina-dot" /> ALUGUEL DE VESTIDOS · BELÉM</span>
       <h1 id="hero-title">Momentos únicos.<br/><em>Vestidos à altura.</em></h1>
-      <p>Encontre o vestido que combina com você. Escolha os seus favoritos e experimente no conforto de casa, em Belém.</p>
+      <p>Encontre o vestido que combina com você. Explore nossa coleção, escolha seus favoritos e agende sua prova em Belém.</p>
       <div className="nina-hero-actions">
         <a href="#colecao" className="nina-primary">Explorar coleção <FiArrowDown /></a>
         <a href={contact()} target="_blank" rel="noreferrer" className="nina-text-link">Agendar minha prova <FiArrowUpRight /></a>
@@ -71,15 +71,15 @@ export function NinaExperience() {
   return <section id="sobre" className="nina-experience">
     <div className="nina-experience-intro">
       <span className="nina-eyebrow">O SEU MOMENTO, DO SEU JEITO</span>
-      <h2>O vestido perfeito.<br/><em>Sem sair de casa.</em></h2>
+      <h2>O vestido perfeito.<br/><em>Para o seu grande dia.</em></h2>
       <p>A nossa experiência foi pensada para você escolher com calma, sentir o caimento e viver a sua ocasião com confiança.</p>
-      <a href={contact()} target="_blank" rel="noreferrer" className="nina-primary">Agendar prova em casa <FiArrowUpRight /></a>
-      <small>Prova delivery disponível em Belém. Em Barcarena, consulte as opções de retirada e atendimento.</small>
+      <a href={contact()} target="_blank" rel="noreferrer" className="nina-primary">Agendar minha prova <FiArrowUpRight /></a>
+      <small>Atendimento em Belém, mediante agendamento.</small>
     </div>
     <div className="nina-steps">
       {[{icon: FiHeart, title:'Escolha os favoritos', body:'Explore o catálogo e salve os modelos que mais combinam com a sua ocasião.'},
       {icon: FiCalendar, title:'Combine a sua prova', body:'Envie sua seleção pelo WhatsApp e informe a data do evento para consultarmos a disponibilidade.'},
-      {icon: FiShoppingBag, title:'Vista seu momento', body:'Experimente, escolha o vestido e combine a entrega, o aluguel e a devolução com nossa equipe.'}].map((s,i) =>
+      {icon: FiShoppingBag, title:'Vista seu momento', body:'Experimente, escolha o vestido e combine a reserva, o aluguel e a devolução com nossa equipe.'}].map((s,i) =>
         <article key={s.title}><div className="nina-step-number">0{i+1}<s.icon /></div><div><h3>{s.title}</h3><p>{s.body}</p></div></article>)}
     </div>
   </section>;

@@ -4,6 +4,7 @@ import Head from 'next/head';
 // REMOVIDO: import Script from 'next/script';
 import { NinaNav, NinaHero, NinaExperience, NinaFaq, NinaFooter } from '../components/NinaStorefront';
 import NinaGallery from '../components/NinaGallery';
+import { publicFaqs, updateLegacyCollections } from '../utils/nina-positioning';
 
 
 import GalleryPhotos from '../components/GalleryPhotos'; // Importação do componente de galeria
@@ -54,7 +55,7 @@ export const getServerSideProps: GetServerSideProps<HomePagePropsExtended> = asy
             prisma.gallery.findMany({ include: { photos: true } }),
         ]);
 
-        const destinosComSlugs: Destino[] = destinos.map((destino: any) => ({
+        const destinosComSlugs: Destino[] = updateLegacyCollections(destinos).map((destino: any) => ({
             ...destino,
             slug: destino.slug || slugify(`${destino.title}-${destino.id}`),
             pacotes: destino.pacotes.map((pacote: any) => ({
@@ -75,7 +76,7 @@ export const getServerSideProps: GetServerSideProps<HomePagePropsExtended> = asy
                 banners: JSON.parse(JSON.stringify(banners)),
                 menu: JSON.parse(JSON.stringify(menu)),
                 testimonials: JSON.parse(JSON.stringify(testimonials)),
-                faqs: JSON.parse(JSON.stringify(faqs)),
+                faqs: JSON.parse(JSON.stringify(publicFaqs(faqs))),
                 destinos: JSON.parse(JSON.stringify(destinosComSlugs)),
                 galleries: JSON.parse(JSON.stringify(galleriesWithSlugs)),
             },
@@ -107,7 +108,7 @@ export default function Home({ banners, menu, testimonials, faqs, destinos, gall
         ? currentBanner : '/images/banner/noiva-editorial.webp';
     const defaultOgImage = heroImage.startsWith('/') ? 'https://ninatrajes.com.br' + heroImage : heroImage;
     // **ATUALIZADO:** Descrição alternativa para a imagem.
-    const defaultOgImageAlt = "Nina Trajes - Aluguel de Vestidos de Festa em Belém e Barcarena";
+    const defaultOgImageAlt = "Nina Trajes - Aluguel de Vestidos de Festa em Belém";
 
     return (
         <>
@@ -126,18 +127,18 @@ export default function Home({ banners, menu, testimonials, faqs, destinos, gall
                 />
 
                 {/* 1. TITLE OTIMIZADO */}
-                <title>Nina Trajes: Aluguel de Vestidos Delivery em Belém e Barcarena | Experimente em Casa</title>
+                <title>Nina Trajes | Aluguel de Vestidos de Festa em Belém</title>
                 
                 {/* 2. META DESCRIPTION OTIMIZADA */}
                 <meta
                     name="description"
-                    content="Elegância e praticidade: alugue o vestido perfeito para festas, formaturas e casamentos. Levamos os modelos até sua casa em Belém para experimentar. Atendemos Belém e Barcarena."
+                    content="Encontre vestidos para festas, formaturas e casamentos em Belém. Explore a coleção Nina Trajes, salve seus favoritos e agende sua prova."
                 />
                 
                 {/* 3. KEYWORDS OTIMIZADAS */}
                 <meta
                     name="keywords"
-                    content="aluguel de vestidos, vestidos de festa, vestidos para formatura, vestidos para casamento, aluguel de trajes Belém, aluguel de vestidos Barcarena, vestidos delivery Belém, experimentar vestido em casa, Nina Trajes"
+                    content="aluguel de vestidos Belém, vestidos de festa, vestidos para formatura, vestidos para casamento, aluguel de trajes Belém, Nina Trajes"
                 />
                 
                 <link rel="canonical" href="https://ninatrajes.com.br/" />
@@ -146,10 +147,10 @@ export default function Home({ banners, menu, testimonials, faqs, destinos, gall
                 <meta property="og:site_name" content="Nina Trajes" />
                 
                 {/* 4. OPEN GRAPH (Facebook/WhatsApp/etc) OTIMIZADO */}
-                <meta property="og:title" content="Nina Trajes: Aluguel de Vestidos Delivery em Belém e Barcarena" />
+                <meta property="og:title" content="Nina Trajes | Aluguel de Vestidos de Festa em Belém" />
                 <meta
                     property="og:description"
-                    content="Na Nina Trajes, alugue vestidos de festa com praticidade e estilo! Levamos modelos para você experimentar em casa (Belém). Atendemos também Barcarena."
+                    content="Vestidos para momentos especiais. Conheça a coleção Nina Trajes, selecione seus favoritos e agende sua prova em Belém."
                 />
                 <meta property="og:url" content="https://ninatrajes.com.br/" />
                 <meta property="og:type" content="website" />
@@ -159,10 +160,10 @@ export default function Home({ banners, menu, testimonials, faqs, destinos, gall
                 
                 {/* 5. TWITTER CARD OTIMIZADO */}
                 <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Nina Trajes: Aluguel de Vestidos Delivery em Belém e Barcarena" />
+                <meta name="twitter:title" content="Nina Trajes | Aluguel de Vestidos de Festa em Belém" />
                 <meta
                     property="twitter:description"
-                    content="Na Nina Trajes, alugue vestidos de festa com praticidade e estilo! Levamos modelos para você experimentar em casa (Belém). Atendemos também Barcarena."
+                    content="Vestidos para momentos especiais. Conheça a coleção Nina Trajes, selecione seus favoritos e agende sua prova em Belém."
                 />
                 <meta name="twitter:image" content={defaultOgImage} />
                 <meta name="twitter:image:alt" content={defaultOgImageAlt} />
@@ -173,13 +174,12 @@ export default function Home({ banners, menu, testimonials, faqs, destinos, gall
                     {
                       "@context": "https://schema.org",
                       "@type": "LocalBusiness",
-                      "name": "Nina Trajes - Aluguel de Vestidos Delivery",
+                      "name": "Nina Trajes - Aluguel de Vestidos de Festa",
                       "url": "https://ninatrajes.com.br/",
                       "logo": "https://res.cloudinary.com/dibplswe5/image/upload/v1760727246/dresses/c06n8g5tnxuqswqtm82a.png",
-                      "description": "Loja de aluguel de vestidos de festa e formatura com atendimento delivery em Belém e Barcarena. Experimente em casa!",
+                      "description": "Loja de aluguel de vestidos de festa, formatura e casamento em Belém, Pará.",
                       "areaServed": [
-                        { "@type": "City", "name": "Belém" },
-                        { "@type": "City", "name": "Barcarena" }
+                        { "@type": "City", "name": "Belém" }
                       ],
                       "makesOffer": {
                         "@type": "Offer",

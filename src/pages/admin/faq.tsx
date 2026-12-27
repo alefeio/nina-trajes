@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client';
+import { updateLegacyFaq } from '../../utils/nina-positioning';
 import AdminLayout from 'components/admin/AdminLayout';
 import { GetServerSideProps } from 'next';
 import { useState, FormEvent, useEffect } from 'react';
@@ -29,7 +30,7 @@ export const getServerSideProps: GetServerSideProps<FaqPageProps> = async () => 
   });
   return {
     props: {
-      faqs,
+      faqs: faqs.map(updateLegacyFaq),
     },
   };
 };
