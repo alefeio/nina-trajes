@@ -95,7 +95,7 @@ export default function GalleryPhotos({ gallery }: GalleryPhotosProps) {
 
                 <div className="relative w-full mx-auto">
                     {/* Botões de navegação para a rolagem */}
-                    <div className="absolute top-1/2 left-0 right-0 z-20 flex justify-between px-4 sm:px-8 -translate-y-1/2">
+                    <div className="flex justify-end gap-3 mb-3 px-4 md:px-0">
                         <button
                             onClick={() => scroll(-400)}
                             className="p-2 bg-white rounded-full shadow-lg opacity-75 hover:opacity-100 transition-opacity"
