@@ -140,7 +140,7 @@ export default function Catalog({ destinos }: PacotesGalleryProps) {
                                 <img
                                     src={pacote.fotos[0]?.url || "/placeholder.jpg"}
                                     alt={pacote.title}
-                                    className="w-24 h-24 object-cover rounded-lg"
+                                    className="w-24 h-24 object-contain rounded-lg"
                                 />
                                 <div className="flex-1">
                                     <h4 className="font-semibold text-gray-800 dark:text-gray-400">{pacote.title}</h4>

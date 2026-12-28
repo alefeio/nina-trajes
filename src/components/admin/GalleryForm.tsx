@@ -243,7 +243,7 @@ export default function GalleryForm() {
                             <div className="flex flex-wrap gap-4">
                                 {existingPhotos.map((photo) => (
                                     <div key={photo.id} className="relative group w-24 h-24 rounded-md overflow-hidden shadow-sm">
-                                        <img src={photo.url} alt={photo.altText || "Foto da galeria"} className="w-full h-full object-cover" />
+                                        <img src={photo.url} alt={photo.altText || "Foto da galeria"} className="w-full h-full object-contain" />
                                         <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                                             <button
                                                 type="button"
@@ -280,7 +280,7 @@ export default function GalleryForm() {
                             <div className="space-y-4">
                                 {newPhotos.map((file, index) => (
                                     <div key={index} className="flex items-center gap-4 p-2 border border-gray-200 dark:border-gray-700 rounded-md bg-gray-50 dark:bg-gray-700">
-                                        <img src={URL.createObjectURL(file)} alt="Preview" className="h-16 w-16 object-cover rounded-md" />
+                                        <img src={URL.createObjectURL(file)} alt="Preview" className="h-16 w-16 object-contain rounded-md" />
                                         <div className="flex-grow">
                                             <p className="text-sm font-medium text-gray-700 dark:text-gray-300 truncate">{file.name}</p>
                                             <input

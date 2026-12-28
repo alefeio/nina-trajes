@@ -166,7 +166,7 @@ export function GallerySection({ destino, onOpenModal, buttonHref }: GallerySect
                         loop
                         muted
                         playsInline
-                        className="absolute w-full h-full object-cover"
+                        className="absolute w-full h-full object-contain"
                         aria-label={`Vídeo de fundo para ${destino.title}`}
                     />
                 ) : (
@@ -174,8 +174,8 @@ export function GallerySection({ destino, onOpenModal, buttonHref }: GallerySect
                         src={backgroundImage}
                         alt={`Background para ${destino.title}`}
                         layout="fill"
-                        objectFit="cover"
-                        className="absolute w-full h-full object-cover"
+                        objectFit="contain"
+                        className="absolute w-full h-full object-contain"
                     />
                 )}
 
@@ -220,7 +220,7 @@ export function GallerySection({ destino, onOpenModal, buttonHref }: GallerySect
                                             <>
                                                 <video
                                                     src={firstMedia.url}
-                                                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                                                    className="w-full h-full object-contain"
                                                     muted
                                                     playsInline
                                                     loop
@@ -235,8 +235,8 @@ export function GallerySection({ destino, onOpenModal, buttonHref }: GallerySect
                                                 src={firstMedia.url}
                                                 alt={`${pacote.title}`}
                                                 layout="fill"
-                                                objectFit="cover"
-                                                className="transition-transform duration-500 hover:scale-105"
+                                                objectFit="contain"
+                                                className="bg-[#eee5df]"
                                             />
                                         )}
                                         <div className="absolute top-2 left-2 z-10">

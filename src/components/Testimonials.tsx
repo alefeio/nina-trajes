@@ -85,7 +85,7 @@ export default function Testimonials({ testimonials }: TestimonialsPageProps) {
                   <div className="flex flex-col h-full">
                     <div className="relative aspect-w-16 aspect-h-9 w-full flex justify-center rounded-md overflow-hidden mb-4">
                       <video
-                        className="h-full object-cover"
+                        className="h-full object-contain"
                         controls
                         // poster={t.thumbnail || undefined}
                         playsInline
@@ -106,7 +106,7 @@ export default function Testimonials({ testimonials }: TestimonialsPageProps) {
                       alt={`Depoimento em foto de ${t.name}`}
                       width={500}
                       height={300}
-                      className="w-full h-full object-cover rounded-md"
+                      className="w-full h-full object-contain rounded-md"
                     />
                     <div className="mt-4 text-right font-semibold text-neutral-800">{t.name}</div>
                   </div>

@@ -1,8 +1,8 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
 import Image from 'next/image';
 import { FaChevronLeft, FaChevronRight, FaTimes } from 'react-icons/fa';
 // Importe as interfaces de galeria do arquivo correto
-import { Gallery, GalleryPhoto } from '../types/gallery';
+import { Gallery } from '../types/gallery';
 
 // Define a tipagem das props do componente
 interface GalleryPhotosProps {
@@ -13,6 +13,8 @@ export default function GalleryPhotos({ gallery }: GalleryPhotosProps) {
     const scrollContainer = useRef<HTMLDivElement>(null);
     // Alterado para armazenar o índice da foto no modal
     const [modalPhotoIndex, setModalPhotoIndex] = useState<number | null>(null);
+    const photoTrigger = useRef<HTMLButtonElement | null>(null);
+    const closeButton = useRef<HTMLButtonElement>(null);
 
     // Função para rolar o container horizontalmente
     const scroll = (scrollOffset: number) => {
@@ -22,13 +24,15 @@ export default function GalleryPhotos({ gallery }: GalleryPhotosProps) {
     };
 
     // Função para abrir o modal de zoom com base no índice da foto
-    const openModal = (index: number) => {
+    const openModal = (index: number, trigger: HTMLButtonElement) => {
+        photoTrigger.current = trigger;
         setModalPhotoIndex(index);
     };
 
     // Função para fechar o modal de zoom
     const closeModal = () => {
         setModalPhotoIndex(null);
+        photoTrigger.current?.focus();
     };
     
     // Função para navegar para a próxima foto
@@ -49,6 +53,25 @@ export default function GalleryPhotos({ gallery }: GalleryPhotosProps) {
         }
     }, [modalPhotoIndex, gallery.photos]);
 
+
+    const modalOpen = modalPhotoIndex !== null;
+    useEffect(() => {
+        if (!modalOpen) return;
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        closeButton.current?.focus();
+        return () => { document.body.style.overflow = previousOverflow; };
+    }, [modalOpen]);
+    useEffect(() => {
+        if (!modalOpen) return;
+        const handleKey = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') { setModalPhotoIndex(null); photoTrigger.current?.focus(); }
+            else if (event.key === 'ArrowLeft') prevPhoto();
+            else if (event.key === 'ArrowRight') nextPhoto();
+        };
+        window.addEventListener('keydown', handleKey);
+        return () => window.removeEventListener('keydown', handleKey);
+    }, [modalOpen, prevPhoto, nextPhoto]);
 
     // Verifica se a galeria e as fotos existem antes de renderizar
     if (!gallery || !gallery.photos || gallery.photos.length === 0) {
@@ -72,7 +95,7 @@ export default function GalleryPhotos({ gallery }: GalleryPhotosProps) {
 
                 <div className="relative w-full mx-auto">
                     {/* Botões de navegação para a rolagem */}
-                    <div className="absolute top-1/2 left-0 right-0 z-20 flex justify-between px-4 sm:px-8 -translate-y-1/2">
+                    <div className="flex justify-end gap-3 mb-3 px-4 md:px-0">
                         <button
                             onClick={() => scroll(-400)}
                             className="p-2 bg-white rounded-full shadow-lg opacity-75 hover:opacity-100 transition-opacity"
@@ -97,20 +120,22 @@ export default function GalleryPhotos({ gallery }: GalleryPhotosProps) {
                     >
                         {/* Mapeia as fotos da galeria para exibição */}
                         {gallery.photos.map((photo, index) => (
-                            <div
-                                key={photo.id}
+                            <button
+                                type="button"
+                                key={photo.id || index}
                                 // Classes para 5 fotos na horizontal e 3 na vertical em telas menores
-                                className="w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.67rem)] lg:w-[calc(20%-0.8rem)] flex-shrink-0 snap-center rounded-xl overflow-hidden shadow-lg cursor-pointer aspect-[4/3] relative"
-                                onClick={() => openModal(index)}
+                                className="w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.67rem)] lg:w-[calc(20%-0.8rem)] flex-shrink-0 snap-center rounded-xl overflow-hidden shadow-lg cursor-pointer aspect-[3/4] relative bg-[#eee5df]"
+                                onClick={(event) => openModal(index, event.currentTarget)}
+                                aria-label={'Ampliar foto ' + (index + 1) + ' da galeria ' + gallery.title}
                             >
                                 <Image
                                     src={photo.url}
                                     alt={photo.altText || gallery.title}
                                     fill={true}
-                                    style={{ objectFit: 'cover' }}
-                                    className="rounded-xl"
+                                    style={{ objectFit: 'contain' }}
+                                    className="p-1"
                                 />
-                            </div>
+                            </button>
                         ))}
                     </div>
                 </div>
@@ -118,49 +143,29 @@ export default function GalleryPhotos({ gallery }: GalleryPhotosProps) {
 
             {/* Modal de Zoom */}
             {currentModalPhoto && (
-                <div
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90 p-4"
-                    onClick={closeModal}
-                >
-                    <div className="relative w-full max-w-7xl h-full flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
-                        {/* Botão de fechar */}
-                        <button
-                            onClick={closeModal}
-                            className="absolute top-2 right-2 text-white text-4xl p-2 z-50"
-                            aria-label="Fechar"
-                        >
-                           <FaTimes />
-                        </button>
-
-                        {/* Botão para foto anterior */}
-                        <button
-                            onClick={prevPhoto}
-                            className="absolute left-2 md:left-4 p-2 bg-white rounded-full shadow-lg opacity-75 hover:opacity-100 transition-opacity z-50"
-                            aria-label="Foto anterior"
-                        >
-                            <FaChevronLeft className="h-6 w-6 text-neutral-800" />
-                        </button>
-                        
-                        {/* Imagem no modal */}
-                        <div className="relative w-full h-full flex items-center justify-center">
-                            <Image
-                                src={currentModalPhoto.url}
-                                alt={currentModalPhoto.altText || gallery.title}
-                                fill={true}
-                                style={{ objectFit: 'contain' }}
-                                className="rounded-lg"
-                            />
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90 p-2 sm:p-4" onClick={closeModal}>
+                    <div role="dialog" aria-modal="true" aria-label="Foto ampliada da galeria"
+                        className="relative w-full max-w-7xl h-full min-h-0 flex flex-col items-center justify-center gap-2"
+                        onClick={event => event.stopPropagation()}>
+                        <div className="w-full flex justify-end shrink-0">
+                            <button ref={closeButton} type="button" onClick={closeModal}
+                                className="text-white text-2xl p-2" aria-label="Fechar foto">
+                                <FaTimes />
+                            </button>
                         </div>
-
-                        {/* Botão para próxima foto */}
-                        <button
-                            onClick={nextPhoto}
-                            className="absolute right-2 md:right-4 p-2 bg-white rounded-full shadow-lg opacity-75 hover:opacity-100 transition-opacity z-50"
-                            aria-label="Próxima foto"
-                        >
-                            <FaChevronRight className="h-6 w-6 text-neutral-800" />
-                        </button>
-
+                        <div className="relative w-full flex-1 min-h-0 flex items-center justify-center">
+                            <Image src={currentModalPhoto.url} alt={currentModalPhoto.altText || gallery.title}
+                                fill={true} sizes="100vw" style={{ objectFit: 'contain' }} />
+                        </div>
+                        <div className="flex items-center justify-center gap-4 shrink-0">
+                            <button type="button" onClick={prevPhoto} className="p-2 bg-white rounded-full" aria-label="Foto anterior">
+                                <FaChevronLeft className="h-6 w-6 text-neutral-800" />
+                            </button>
+                            <span className="text-white text-sm">{(modalPhotoIndex ?? 0) + 1} / {gallery.photos.length}</span>
+                            <button type="button" onClick={nextPhoto} className="p-2 bg-white rounded-full" aria-label="Próxima foto">
+                                <FaChevronRight className="h-6 w-6 text-neutral-800" />
+                            </button>
+                        </div>
                     </div>
                 </div>
             )}
