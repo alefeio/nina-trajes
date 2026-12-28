@@ -1,3 +1,4 @@
+import { adminPageGuard } from '../../server/admin-access';
 import GalleryForm from 'components/admin/GalleryForm';
 import AdminLayout from 'components/admin/AdminLayout';
 
@@ -13,3 +14,5 @@ export default function AdminGalleryPage() {
     </AdminLayout>
   );
 }
+
+export const getServerSideProps = adminPageGuard;

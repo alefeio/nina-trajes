@@ -1,3 +1,4 @@
+import { adminPageGuard } from '../../server/admin-access';
 import { useState, useEffect } from "react";
 import Head from "next/head";
 import AdminLayout from "components/admin/AdminLayout";
@@ -218,3 +219,5 @@ export default function AdminDashboard() {
         </>
     );
 }
+
+export const getServerSideProps = adminPageGuard;

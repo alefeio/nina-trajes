@@ -1,0 +1,14 @@
+# Proteção do painel administrativo — 27/12/2026
+
+Escopo: autorizar operações administrativas pela sessão NextAuth válida e papel ADMIN atual no banco, sem modificar o catálogo, a autenticação por e-mail ou o banco de produção.
+
+- Um guard server-side compartilhado protege 11 endpoints: banner, menu, destinos, galerias, FAQ, homepage, pacotes, depoimentos, dashboard, exportação de inscritos e upload. São 22 combinações de método administrativo. Não confia em papel recebido do navegador nem somente no JWT antigo; a cada requisição reconsulta o papel atual do usuário pelo ID da sessão assinada. A ausência de sessão dá 401; papel não ADMIN ou origem recusada, 403; falha ao verificar autorização, 503. Métodos não permitidos, 405. Respostas protegidas são private/no-store.
+- Mutações exigem Origin presente na allowlist configurada pelo servidor (domínio de produção Nina e URLs legítimas de NextAuth/Vercel), nunca cabeçalhos Host/forwarded arbitrários. Rejeita metadados cross-site/same-site de chamadas protegidas. A autorização vem antes da execução do handler, consulta de conteúdo, arquivo multipart ou integração Cloudinary.
+- As nove rotas de painel também verificam sessão e papel no servidor em getServerSideProps, além do middleware existente. O link público de administração só aparece para ADMIN. GET públicos de catálogo/destinos, banner, menu e galeria permanecem acessíveis; o endpoint de destinos exclui itens marcados como removidos tal como a vitrine. Métricas/fluxo público de cadastro não foram alterados.
+- Não foram alterados schemas, migrations, credenciais, usuários, acervo, imagens, storage ou dados reais. Não houve envio de e-mail, exportação de inscrito real ou upload de mídia real.
+
+## Provas
+
+Build Next 15.5.31 e TypeScript aprovados. Quatro testes unitários aprovados.
+PostgreSQL 17 descartável local 7724140204988317712, migration existente aplicada em banco próprio novo, 22 métodos testados via HTTP com sessão ausente, usuário comum, JWT admin desatualizado, origem inválida, JWT inválido, método inválido e nenhuma mutação anônima. Admin autorizado executou CRUD sobre registros descartáveis, painel, exportação de uma inscrição fictícia, upload multipart sem arquivo (validação 400; sem chamada externa). Nove páginas administrativas validadas e uma revogação de role provada com a sessão anterior. Catálogo, home, detalhe e quatro GET públicos testados; item removido ausente.
+Chromium 1440 e 390: visitante abre catálogo, acesso a painel exige login; admin com sessão sintética válida cria e exclui FAQ via interface real. Sem ações ou tráfego de gravação de métricas reais. A fixture reproduzível `tests/fixtures/admin-access-http.cjs` exige opt-in, cluster próprio, DB vazio e URL loopback específica; encerrado após as provas. Login por e-mail/Cloudinary de produção não exercitados para evitar envio ou mídia reais.

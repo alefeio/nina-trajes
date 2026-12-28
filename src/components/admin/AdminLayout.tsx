@@ -51,6 +51,10 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     return null;
   }
 
+  if (session?.user?.role !== "ADMIN") {
+    return <p className="text-center mt-8">Acesso restrito à administração.</p>;
+  }
+
   return (
     <div className="flex min-h-screen bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
       {/* Botão de abrir menu - visível apenas no mobile */}

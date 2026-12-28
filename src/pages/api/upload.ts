@@ -1,3 +1,4 @@
+import { protectAdminApi } from '../../server/admin-access';
 // src/pages/api/upload.ts
 
 import { NextApiRequest, NextApiResponse } from 'next';
@@ -17,7 +18,7 @@ export const config = {
   },
 };
 
-export default async function upload(req: NextApiRequest, res: NextApiResponse) {
+async function upload(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') {
     return res.status(405).json({ message: 'Método não permitido' });
   }
@@ -52,6 +53,8 @@ export default async function upload(req: NextApiRequest, res: NextApiResponse) 
 
   } catch (uploadErr: any) {
     console.error('Erro geral no processo de upload:', uploadErr.message);
-    return res.status(500).json({ message: 'Erro interno do servidor', error: uploadErr.message || 'Erro desconhecido' });
+    return res.status(500).json({ message: 'Erro interno do servidor' });
   }
 }
+
+export default protectAdminApi(upload, { methods: ['POST'], publicMethods: [] });

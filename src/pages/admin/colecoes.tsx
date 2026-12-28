@@ -1,3 +1,4 @@
+import { adminPageGuard } from '../../server/admin-access';
 import { useState, useEffect } from "react";
 import Head from "next/head";
 import { MdAddPhotoAlternate, MdDelete, MdEdit } from 'react-icons/md';
@@ -364,3 +365,5 @@ export default function AdminColecoes() {
     </>
   );
 }
+
+export const getServerSideProps = adminPageGuard;

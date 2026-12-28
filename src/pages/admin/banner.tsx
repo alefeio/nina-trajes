@@ -1,3 +1,4 @@
+import { adminPageGuard } from '../../server/admin-access';
 // src/pages/admin/banner.tsx
 
 import AdminLayout from '../../components/admin/AdminLayout';
@@ -15,3 +16,5 @@ export default function AdminBannerPage() {
     </AdminLayout>
   );
 }
+
+export const getServerSideProps = adminPageGuard;

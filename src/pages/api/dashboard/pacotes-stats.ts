@@ -1,3 +1,4 @@
+import { protectAdminApi } from '../../../server/admin-access';
 // pages/api/dashboard/pacotes-stats.ts
 import { PrismaClient } from "@prisma/client";
 import type { NextApiRequest, NextApiResponse } from "next";
@@ -26,7 +27,7 @@ function mapDateStats(dates: any[]) {
   }));
 }
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+async function handler(req: NextApiRequest, res: NextApiResponse) {
   try {
     if (req.method !== "GET") {
       res.setHeader("Allow", ["GET"]);
@@ -100,3 +101,5 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     await prisma.$disconnect();
   }
 }
+
+export default protectAdminApi(handler, { methods: ['GET'], publicMethods: [] });

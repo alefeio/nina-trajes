@@ -1,10 +1,11 @@
+import { protectAdminApi } from '../../../server/admin-access';
 import { PrismaClient } from '@prisma/client';
 import { updateLegacyFaq } from '../../../utils/nina-positioning';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 const prisma = new PrismaClient();
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method === 'POST') {
     // Lógica para criar uma nova FAQ
     const { pergunta, resposta } = req.body;
@@ -63,3 +64,5 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(405).end(`Method ${req.method} Not Allowed`);
   }
 }
+
+export default protectAdminApi(handler, { methods: ['POST', 'PUT', 'DELETE'], publicMethods: [] });

@@ -1,10 +1,11 @@
+import { protectAdminApi } from '../../../server/admin-access';
 // pages/api/crud/pacotes.ts
 import { PrismaClient } from '@prisma/client';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 const prisma = new PrismaClient();
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+async function handler(req: NextApiRequest, res: NextApiResponse) {
   try {
     const { method } = req;
 
@@ -27,8 +28,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(200).json({ success: true, message: 'Pacote excluído com sucesso.' });
   } catch (error) {
     console.error('API Error:', error);
-    return res.status(500).json({ success: false, message: 'Erro interno do servidor.', error: (error as Error).message });
+    return res.status(500).json({ success: false, message: 'Erro interno do servidor.' });
   } finally {
     await prisma.$disconnect();
   }
 }
+
+export default protectAdminApi(handler, { methods: ['DELETE'], publicMethods: [] });

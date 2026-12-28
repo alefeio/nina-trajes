@@ -1,3 +1,4 @@
+import { adminPageGuard } from '../../server/admin-access';
 import AdminLayout from '../../components/admin/AdminLayout';
 import MenuForm from '../../components/admin/MenuForm';
 
@@ -13,3 +14,5 @@ export default function AdminMenuPage() {
     </AdminLayout>
   );
 }
+
+export const getServerSideProps = adminPageGuard;
