@@ -1,3 +1,4 @@
+import { adminPageGuard } from '../../server/admin-access';
 import AdminLayout from 'components/admin/AdminLayout';
 import { useState, useEffect } from 'react';
 import { FaEdit, FaTrash } from 'react-icons/fa';
@@ -255,3 +256,5 @@ export default function Testimonials() {
         </AdminLayout>
     );
 }
+
+export const getServerSideProps = adminPageGuard;

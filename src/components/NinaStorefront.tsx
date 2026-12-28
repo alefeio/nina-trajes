@@ -35,7 +35,7 @@ export function NinaNav({ menu }: { menu: MenuItem | null }) {
       <nav aria-label="Navegação principal" className="nina-nav-links">
         {links.map(l => <Link key={l.url} href={l.url}>{l.text}</Link>)}
         {extra.map(l => <Link key={l.id} href={l.url}>{l.text}</Link>)}
-        {session && <Link href="/admin">Administração</Link>}
+        {session?.user?.role === "ADMIN" && <Link href="/admin">Administração</Link>}
       </nav>
       <a className="nina-nav-contact" aria-label="Agendar prova pelo WhatsApp" href={contact()} target="_blank" rel="noreferrer"><FaWhatsapp /> <span>Agendar prova</span></a>
       <button ref={trigger} type="button" className="nina-mobile-toggle nina-icon" aria-expanded={open} aria-controls="nina-mobile-menu" aria-label={open ? 'Fechar menu' : 'Abrir menu'} onClick={() => setOpen(v => !v)}>{open ? <FiX /> : <FiMenu />}</button>
@@ -43,7 +43,7 @@ export function NinaNav({ menu }: { menu: MenuItem | null }) {
     {open && <nav id="nina-mobile-menu" className="nina-mobile-menu" aria-label="Menu móvel">
       {links.map(l => <Link key={l.url} href={l.url} onClick={() => setOpen(false)}>{l.text}</Link>)}
       {extra.map(l => <Link key={l.id} href={l.url} onClick={() => setOpen(false)}>{l.text}</Link>)}
-      {session && <Link href="/admin" onClick={() => setOpen(false)}>Administração</Link>}
+      {session?.user?.role === "ADMIN" && <Link href="/admin" onClick={() => setOpen(false)}>Administração</Link>}
       <a href={contact()} target="_blank" rel="noreferrer">Agendar pelo WhatsApp <FiArrowUpRight /></a>
     </nav>}
   </header>;

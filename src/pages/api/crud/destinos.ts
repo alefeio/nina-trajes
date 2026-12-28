@@ -1,3 +1,4 @@
+import { protectAdminApi } from '../../../server/admin-access';
 // pages/api/crud/destinos.ts
 import { PrismaClient } from '@prisma/client';
 import type { NextApiRequest, NextApiResponse } from 'next';
@@ -19,7 +20,7 @@ function slugify(text: string): string {
     .replace(/-+$/, '');
 }
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+async function handler(req: NextApiRequest, res: NextApiResponse) {
   try {
     const { method } = req;
 
@@ -27,7 +28,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       case 'GET': {
         const destinos = await prisma.destino.findMany({
           // Removido: dates: { orderBy: { saida: 'asc' } }
-          include: { pacotes: { include: { fotos: true } } }, 
+          where: { deletedAt: null },
+          include: { pacotes: { where: { deletedAt: null }, include: { fotos: true } } },
           orderBy: { order: 'asc' }, // Ordena por `order` para o frontend
         });
         return res.status(200).json({ success: true, destinos: updateLegacyCollections(destinos) });
@@ -170,8 +172,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   } catch (error) {
     console.error('API Error:', error);
     // Nota: O erro original sobre `Invalid Date` não deve mais ocorrer após esta correção.
-    return res.status(500).json({ success: false, message: 'Erro interno do servidor.', error: (error as Error).message });
+    return res.status(500).json({ success: false, message: 'Erro interno do servidor.' });
   } finally {
     await prisma.$disconnect();
   }
 }
+
+export default protectAdminApi(handler, { methods: ['GET', 'POST', 'PUT', 'DELETE'], publicMethods: ['GET'] });

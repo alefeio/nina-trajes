@@ -1,3 +1,4 @@
+import { protectAdminApi } from '../../server/admin-access';
 import { NextApiRequest, NextApiResponse } from 'next';
 import { PrismaClient } from '@prisma/client';
 
@@ -39,7 +40,7 @@ const formatPhoneForExport = (phone: string | null): string => {
 };
 
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+async function handler(req: NextApiRequest, res: NextApiResponse) {
     if (req.method !== 'GET') {
         return res.status(405).json({ message: 'Método não permitido. Use GET para exportar.' });
     }
@@ -92,8 +93,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     } catch (error) {
         console.error('Erro ao gerar CSV de subscribers:', error);
-        return res.status(500).json({ message: 'Erro interno ao processar a exportação.', error: (error as Error).message });
+        return res.status(500).json({ message: 'Erro interno ao processar a exportação.' });
     } finally {
         await prisma.$disconnect();
     }
 }
+
+export default protectAdminApi(handler, { methods: ['GET'], publicMethods: [] });

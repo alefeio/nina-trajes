@@ -1,3 +1,4 @@
+import { adminPageGuard } from '../../server/admin-access';
 // src/components/AdminDestinos.tsx
 
 
@@ -1125,3 +1126,5 @@ export default function AdminDestinos() {
         </>
     );
 }
+
+export const getServerSideProps = adminPageGuard;

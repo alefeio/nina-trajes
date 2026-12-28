@@ -1,8 +1,9 @@
+import { protectAdminApi } from '../../../server/admin-access';
 // src/pages/api/crud/banner.ts
 import { NextApiRequest, NextApiResponse } from "next";
 import prisma from "../../../../lib/prisma";
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+async function handler(req: NextApiRequest, res: NextApiResponse) {
   // Lógica para lidar com a requisição GET
   if (req.method === 'GET') {
     try {
@@ -19,9 +20,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   // Lógica para lidar com a requisição POST
   if (req.method === 'POST') {
     const { banners } = req.body;
-
-    // Verifique se os dados estão sendo recebidos corretamente
-    console.log('Dados recebidos para salvar o banner:', { banners });
 
     try {
       // @ts-ignore
@@ -41,3 +39,5 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   res.setHeader('Allow', ['GET', 'POST']);
   res.status(405).end(`Method ${req.method} Not Allowed`);
 }
+
+export default protectAdminApi(handler, { methods: ['GET', 'POST'], publicMethods: ['GET'] });

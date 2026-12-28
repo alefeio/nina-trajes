@@ -1,3 +1,4 @@
+import { withAdminPage } from '../../server/admin-access';
 import { PrismaClient } from '@prisma/client';
 import { updateLegacyFaq } from '../../utils/nina-positioning';
 import AdminLayout from 'components/admin/AdminLayout';
@@ -17,7 +18,7 @@ interface FaqPageProps {
 
 const prisma = new PrismaClient();
 
-export const getServerSideProps: GetServerSideProps<FaqPageProps> = async () => {
+export const getServerSideProps: GetServerSideProps<FaqPageProps> = withAdminPage<FaqPageProps>(async () => {
   const faqs = await prisma.fAQ.findMany({
     select: {
       id: true,
@@ -33,7 +34,7 @@ export const getServerSideProps: GetServerSideProps<FaqPageProps> = async () => 
       faqs: faqs.map(updateLegacyFaq),
     },
   };
-};
+});
 
 const FaqPage = ({ faqs }: FaqPageProps) => {
   const [faqList, setFaqList] = useState(faqs);

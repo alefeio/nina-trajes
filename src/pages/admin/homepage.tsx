@@ -1,3 +1,4 @@
+import { adminPageGuard } from '../../server/admin-access';
 // src/pages/admin/homepage.tsx
 
 import { useState, useEffect } from "react";
@@ -292,3 +293,5 @@ export default function HomepageAdmin() {
     </AdminLayout>
   );
 }
+
+export const getServerSideProps = adminPageGuard;

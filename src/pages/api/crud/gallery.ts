@@ -1,8 +1,9 @@
+import { protectAdminApi } from '../../../server/admin-access';
 // src/pages/api/crud/gallery.ts
 import { NextApiRequest, NextApiResponse } from "next";
 import prisma from "../../../../lib/prisma";
 
-export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+async function handler(req: NextApiRequest, res: NextApiResponse) {
   // Lógica para lidar com a requisição GET
   if (req.method === 'GET') {
     try {
@@ -28,7 +29,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       }
     } catch (error) {
       console.error("Erro ao buscar a galeria:", error);
-      return res.status(500).json({ message: "Erro ao buscar a galeria", error: String(error) });
+      return res.status(500).json({ message: "Erro ao buscar a galeria" });
     }
   }
 
@@ -57,7 +58,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       return res.status(201).json(newGallery);
     } catch (error) {
       console.error("Erro ao criar a galeria:", error);
-      return res.status(500).json({ message: "Erro ao criar a galeria", error: String(error) });
+      return res.status(500).json({ message: "Erro ao criar a galeria" });
     }
   }
 
@@ -111,7 +112,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       return res.status(200).json(updatedGallery);
     } catch (error) {
       console.error("Erro ao atualizar a galeria:", error);
-      return res.status(500).json({ message: "Erro ao atualizar a galeria", error: String(error) });
+      return res.status(500).json({ message: "Erro ao atualizar a galeria" });
     }
   }
 
@@ -137,7 +138,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       return res.status(200).json({ message: "Galeria excluída com sucesso" });
     } catch (error) {
       console.error("Erro ao excluir a galeria:", error);
-      return res.status(500).json({ message: "Erro ao excluir a galeria", error: String(error) });
+      return res.status(500).json({ message: "Erro ao excluir a galeria" });
     }
   }
 
@@ -145,3 +146,5 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   res.setHeader('Allow', ['GET', 'POST', 'PUT', 'DELETE']);
   res.status(405).end(`Method ${req.method} Not Allowed`);
 }
+
+export default protectAdminApi(handler, { methods: ['GET', 'POST', 'PUT', 'DELETE'], publicMethods: ['GET'] });
