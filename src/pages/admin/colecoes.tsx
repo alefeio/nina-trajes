@@ -283,7 +283,7 @@ export default function AdminColecoes() {
                 <div className="flex-1 w-full flex flex-col items-center gap-2 border border-gray-300 rounded-lg p-3">
                   {typeof item.img === 'string' && item.img && (
                     <div className="w-full flex justify-center mb-2">
-                      <img src={item.img} alt="Visualização do item" className="w-24 h-24 object-cover rounded-lg" />
+                      <img src={item.img} alt="Visualização do item" className="w-24 h-24 object-contain rounded-lg" />
                     </div>
                   )}
                   <label htmlFor={`img-${index}`} className="w-full flex-1 text-gray-500 cursor-pointer flex items-center justify-center gap-2 font-semibold hover:bg-gray-100 transition duration-200 p-2 rounded-lg">
@@ -346,7 +346,7 @@ export default function AdminColecoes() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {colecao.items.map((item) => (
                     <div key={item.id} className="flex gap-4 items-center bg-white dark:bg-gray-800 p-4 rounded-lg shadow-sm">
-                      <img src={item.img as string} alt={item.productModel} className="w-20 h-20 object-cover rounded-lg" />
+                      <img src={item.img as string} alt={item.productModel} className="w-20 h-20 object-contain rounded-lg" />
                       <div className="flex-1">
                         <h4 className="font-semibold text-gray-800 dark:text-gray-400">{item.productMark} - {item.productModel} ({item.cor})</h4>
                         <p className="text-xs text-gray-500 mt-1">

@@ -43,7 +43,7 @@ export default function ModalPacoteFotos({
             onClick={onClose}
         >
             <div
-                className="bg-white dark:bg-gray-900 rounded-lg shadow-xl p-6 max-w-3xl w-full relative"
+                className="bg-white dark:bg-gray-900 rounded-lg shadow-xl p-6 max-w-3xl w-full relative max-h-[95dvh] overflow-y-auto"
                 onClick={e => e.stopPropagation()}
             >
                 <button
@@ -62,7 +62,7 @@ export default function ModalPacoteFotos({
                             key={idx}
                             src={foto.url}
                             alt={pacote.title}
-                            className="w-full h-48 object-cover rounded-lg"
+                            className="w-full h-48 object-contain bg-[#eee5df] rounded-lg"
                         />
                     ))}
                 </div>

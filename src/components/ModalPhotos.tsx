@@ -149,7 +149,7 @@ export default function ModalPhotos({ pacote, onClose, shareUrl }: ModalPhotosPr
                             width={0}
                             height={0}
                             sizes="100vw"
-                            style={{ width: '100%', height: 'auto', objectFit: 'contain' }}
+                            style={{ width: '100%', height: '100%', maxHeight: '85dvh', objectFit: 'contain' }}
                         />
                     ) : (
                         <video

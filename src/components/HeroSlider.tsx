@@ -89,7 +89,7 @@ export default function HeroSlider({ banners }: HeroSliderProps) {
           key={slide.id}
           className={`absolute inset-0 transition-opacity duration-700 ${idx === current ? "opacity-100 z-0" : "opacity-0 z-0"}`}
         >
-          <img src={slide.url} alt={slide.title || `Banner ${idx + 1}`} className="object-cover w-full h-full" />
+          <img src={slide.url} alt={slide.title || `Banner ${idx + 1}`} className="object-contain w-full h-full bg-[#e5d6c8]" />
         </div>
       ))}
 

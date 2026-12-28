@@ -883,7 +883,7 @@ export default function AdminDestinos() {
 
                             {typeof form.image === 'string' && form.image && (
 
-                                <img src={form.image} alt="Destino" className="w-24 h-24 object-cover rounded-lg" />
+                                <img src={form.image} alt="Destino" className="w-24 h-24 object-contain rounded-lg" />
 
                             )}
 
@@ -965,7 +965,7 @@ export default function AdminDestinos() {
 
                                                 {typeof foto.url === 'string' && foto.url && (
 
-                                                    <img src={foto.url} alt="Visualização" className="w-16 h-16 object-cover rounded-lg" />
+                                                    <img src={foto.url} alt="Visualização" className="w-16 h-16 object-contain rounded-lg" />
 
                                                 )}
 

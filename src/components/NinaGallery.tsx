@@ -104,8 +104,11 @@ export function NinaDressDetail({ dress, url, onClose, saved, onSave }: { dress:
         onPointerMove={e => {if(!zoom)return;const r=e.currentTarget.getBoundingClientRect();setOrigin(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'% '+Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))+'%');}}
         style={{'--zoom-origin':origin} as React.CSSProperties}>
         <Photo key={image?.id} media={image} title={dress.title + ' — imagem ' + (index+1)} full />
+      </div>
+      <div className="nina-detail-photo-tools" aria-label="Controles da foto">
+        {many && <button className="nina-icon nina-prev" aria-label="Foto anterior" onClick={previous}><FiChevronLeft/></button>}
         {image && !isVideo(image.url) && <button className="nina-icon nina-zoom-button" aria-pressed={zoom} onClick={()=>{setZoom(v=>!v);setOrigin('50% 50%');}} aria-label={zoom ? 'Reduzir foto' : 'Ampliar foto'}>{zoom ? <FiMinimize2/> : <FiMaximize2/>}<span>{zoom ? 'Reduzir' : 'Ampliar'}</span></button>}
-        {many && <><button className="nina-icon nina-prev" aria-label="Foto anterior" onClick={previous}><FiChevronLeft/></button><button className="nina-icon nina-next" aria-label="Próxima foto" onClick={next}><FiChevronRight/></button></>}
+        {many && <button className="nina-icon nina-next" aria-label="Próxima foto" onClick={next}><FiChevronRight/></button>}
       </div>
       {many && <div className="nina-thumbnails" aria-label="Fotos do vestido">{dress.fotos.map((f,i)=><button key={f.id} className={i===index?'selected':''} aria-label={'Ver foto '+(i+1)} aria-pressed={i===index} onClick={()=>{setIndex(i);setZoom(false);setOrigin('50% 50%');}}><Photo media={f} title={'Foto '+(i+1)} /></button>)}</div>}
       <small className="nina-photo-counter">{dress.fotos.length ? index+1+' / '+dress.fotos.length+' · ' : ''}{zoom ? 'Mova o dedo ou cursor para ver os detalhes' : 'Veja o caimento e os detalhes do modelo'}</small>
@@ -169,6 +172,8 @@ export default function NinaGallery({ destinos }: { destinos: Destino[] }) {
       {visible.map(e=>{const p=e.dress;const f=coverPhoto(p);const favorite=saved.includes(p.id);return <article className="nina-dress-card" key={p.id}>
         <div className="nina-card-image">
           <Link href={dressUrl(e.collection,p)} onClick={event=>{if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault();open(e);}}} aria-label={'Ver detalhes de '+p.title}><Photo media={f} title={p.title}/>{f&&isVideo(f.url)&&<span className="nina-video-mark"><FiPlay/> Vídeo</span>}</Link>
+        </div>
+        <div className="nina-card-tools" aria-label="Ações do vestido">
           <button className={'nina-icon nina-card-heart'+(favorite?' active':'')} onClick={()=>toggle(e)} aria-label={(favorite?'Remover dos favoritos: ':'Salvar nos favoritos: ')+p.title} aria-pressed={favorite}><FiHeart fill={favorite?'currentColor':'none'}/></button>
           <button className="nina-icon nina-card-zoom" onClick={()=>open(e)} aria-label={'Ampliar '+p.title}><FiMaximize2/></button>
         </div>
